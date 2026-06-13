@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menú — El San Marcos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde:    #2D5016;
+      --verde-mid:#3D6B20;
+      --verde-lite:#4A7F28;
+      --oro:      #C8922A;
+      --oro-lite: #E5A93A;
+      --crema:    #F5EDD8;
+      --dark:     #0E1A09;
+      --dark-mid: #162110;
+      --text:     #F0EAD6;
+      --muted:    #A8B89A;
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 42vh;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      filter: brightness(0.7);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(14,26,9,0.35) 0%, rgba(14,26,9,0.82) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--oro-lite);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 8vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--crema);
+      text-shadow: 0 2px 24px rgba(0,0,0,0.6);
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── BOTONES DE ACCIÓN ── */
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 18px 16px;
+      background: var(--dark-mid);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-call    { background: var(--verde-lite); color: #fff; }
+    .btn-wa      { background: #25D366; color: #fff; }
+    .btn-maps    { background: #EA4335; color: #fff; }
+    .btn-dd      { background: #FF3008; color: #fff; }
+    .btn-ig      { background: linear-gradient(135deg,#833AB4,#FD1D1D,#F77737); color:#fff; }
+
+    /* ── FILTROS DE CATEGORÍA ── */
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      padding: 14px 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 50px;
+      border: 1.5px solid var(--glass-border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--oro);
+      border-color: var(--oro);
+      color: var(--dark);
+    }
+
+    /* ── SECCIONES DE MENÚ ── */
+    .menu-body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    .section { margin-bottom: 40px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--oro-lite);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    /* ── TARJETAS ── */
+    .items-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item-card {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 12px;
+      align-items: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.18s;
+    }
+    .item-card:hover { border-color: rgba(200,146,42,0.4); }
+
+    .item-info {}
+
+    .item-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--crema);
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--oro-lite);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .item-img {
+      width: 96px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* card con foto (columnas invertidas) */
+    .item-card.with-photo {
+      grid-template-columns: 1fr 96px;
+    }
+    .item-card.with-photo .item-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* ── POPULAR BADGE ── */
+    .badge-popular {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--oro);
+      color: var(--dark);
+      padding: 2px 8px;
+      border-radius: 50px;
+      margin-bottom: 5px;
+    }
+
+    /* ── PRUEBA SOCIAL ── */
+    .social-proof {
+      background: linear-gradient(135deg, var(--verde) 0%, var(--dark-mid) 100%);
+      border: 1px solid var(--verde-mid);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .social-proof-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--oro-lite);
+      line-height: 1;
+    }
+
+    .social-proof-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .social-proof-sub {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text);
+      opacity: 0.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    footer strong { color: var(--crema); }
+
+    /* ── HIDDEN ── */
+    .section.hidden { display: none; }
+
+    @media (max-width: 420px) {
+      .hero h1 { font-size: 2rem; }
+      .item-img { width: 78px; height: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="hero-el-san-marcos.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Restaurante Mexicano · Visalia, CA</p>
+    <h1>El San Marcos</h1>
+    <p class="hero-sub">409 N Willis St · Lun–Sáb 10am–8pm · Dom 10am–3pm</p>
+  </div>
+</header>
+
+<!-- ACCIÓN -->
+<div class="action-bar">
+  <a class="btn btn-call" href="tel:5594092902">📞 Llamar</a>
+  <a class="btn btn-wa"   href="https://wa.me/15594092902" target="_blank">💬 WhatsApp</a>
+  <a class="btn btn-maps" href="https://maps.google.com/?q=El+San+Marcos+Mexican+Restaurant+Visalia+CA" target="_blank">📍 Maps</a>
+  <a class="btn btn-dd"   href="https://www.doordash.com/store/el-san-marcos-mexican-restaurant-visalia-1062990/" target="_blank">🛵 DoorDash</a>
+  <a class="btn btn-ig"   href="https://instagram.com" target="_blank">📸 Instagram</a>
+</div>
+
+<!-- FILTROS -->
+<nav class="filters" id="filters">
+  <button class="filter-btn active" data-cat="all">Todo</button>
+  <button class="filter-btn" data-cat="quesabirrias">Quesabirrias</button>
+  <button class="filter-btn" data-cat="tacos">Tacos</button>
+  <button class="filter-btn" data-cat="enchiladas">Enchiladas</button>
+  <button class="filter-btn" data-cat="tortas">Tortas</button>
+  <button class="filter-btn" data-cat="antojitos">Antojitos</button>
+  <button class="filter-btn" data-cat="mariscos">Mariscos</button>
+  <button class="filter-btn" data-cat="ensaladas">Ensaladas</button>
+  <button class="filter-btn" data-cat="bebidas">Bebidas</button>
+  <button class="filter-btn" data-cat="ninos">Niños</button>
+  <button class="filter-btn" data-cat="extras">Extras</button>
+</nav>
+
+<!-- CUERPO -->
+<main class="menu-body">
+
+  <!-- PRUEBA SOCIAL -->
+  <div class="social-proof">
+    <div class="social-proof-num">4,565</div>
+    <div class="social-proof-label">vistas en Google Maps · primera semana</div>
+    <div class="social-proof-sub">Sin anuncios pagados — pura visibilidad orgánica</div>
+  </div>
+
+  <!-- QUESABIRRIAS -->
+  <section class="section" data-cat="quesabirrias">
+    <h2 class="section-title">🔥 Quesabirrias</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <span class="badge-popular">#1 Más pedido</span>
+            <div class="item-name">Quesabirrias (orden de 3)</div>
+            <div class="item-desc">Con cilantro y cebolla. Consomé de birria incluido.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <!-- 📸 REEMPLAZAR src con foto real del platillo -->
+        <img class="item-img" src="https://images.unsplash.com/photo-1624300629298-e9de39c13be5?w=200&q=80" alt="Quesabirrias" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Birria Ramen</div>
+            <div class="item-desc">Fusión única: ramen con birria casera de res.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=200&q=80" alt="Birria Ramen" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TACOS -->
+  <section class="section" data-cat="tacos">
+    <h2 class="section-title">🌮 Tacos</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Taco Dorado / Crujiente (c/u)</div>
+            <div class="item-desc">Lechuga, tomate, queso fresco, cebolla encurtida. Pollo o res.</div>
+          </div>
+          <div class="item-price">$4.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=200&q=80" alt="Taco Dorado" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Panchito</div>
+            <div class="item-desc">Fusión taco-quesadilla, cara abierta con queso fundido. Asada o al pastor.</div>
+          </div>
+          <div class="item-price">$4.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=200&q=80" alt="Panchito" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Taco en tortilla de harina</div>
+            <div class="item-desc">Asada o al pastor. Cebolla y cilantro al lado.</div>
+          </div>
+          <div class="item-price">$4.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1627308595229-7830a5c18106?w=200&q=80" alt="Taco harina" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENCHILADAS -->
+  <section class="section" data-cat="enchiladas">
+    <h2 class="section-title">🫔 Enchiladas</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <span class="badge-popular">⭐ Favorito</span>
+            <div class="item-name">Enchiladas San Marcos (orden de 4)</div>
+            <div class="item-desc">Enchiladas mexicanas auténticas con queso fresco, lechuga, crema, papas y chorizo. Pollo, queso y cebolla, o solo queso.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=200&q=80" alt="Enchiladas San Marcos" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">2 Enchiladas San Marcos</div>
+            <div class="item-desc">Con arroz y frijoles.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=200&q=80" alt="Enchiladas combo" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TORTAS -->
+  <section class="section" data-cat="tortas">
+    <h2 class="section-title">🥖 Tortas</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Torta de Jamón</div>
+            <div class="item-desc">Sándwich clásico de jamón, estilo casero.</div>
+          </div>
+          <div class="item-price">$10.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=200&q=80" alt="Torta" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Torta Aguascalientes</div>
+            <div class="item-desc">Quesadilla de jamón a la plancha con crema, cebolla, tomate y aguacate.</div>
+          </div>
+          <div class="item-price">$10.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&q=80" alt="Torta Aguascalientes" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Burrito</div>
+            <div class="item-desc">Grande, relleno y auténtico. Con salsas increíbles.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?w=200&q=80" alt="Burrito" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ANTOJITOS -->
+  <section class="section" data-cat="antojitos">
+    <h2 class="section-title">🫔 Antojitos</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Flautas (orden de 4)</div>
+            <div class="item-desc">Tortilla de maíz, pollo o res. Crujientes y doradas.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1625943553852-781c6a5a23f8?w=200&q=80" alt="Flautas" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Tostada</div>
+            <div class="item-desc">Tostada plana de maíz con asada o al pastor, frijoles, cueritos, aguacate, crema, queso fresco, col, cebolla, tomate y salsa.</div>
+          </div>
+          <div class="item-price">$5.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?w=200&q=80" alt="Tostada" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MARISCOS -->
+  <section class="section" data-cat="mariscos">
+    <h2 class="section-title">🦐 Mariscos</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Tacos Gobernador de Camarón</div>
+            <div class="item-desc">Camarones gratinados con queso, cebolla y chile toreado.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1565299715199-866c917206bb?w=200&q=80" alt="Tacos Gobernador" />
+      </div>
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <div class="item-name">Fire Shrimp Botana</div>
+            <div class="item-desc">Camarones picantes estilo botana, para compartir.</div>
+          </div>
+          <div class="item-price">$16.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=200&q=80" alt="Fire Shrimp" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENSALADAS -->
+  <section class="section" data-cat="ensaladas">
+    <h2 class="section-title">🥗 Ensaladas</h2>
+    <div class="items-grid">
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Ensalada San Marcos</div>
+          <div class="item-desc">Pollo a la plancha, lechuga romana, almendras, aguacate, queso fresco, cebolla encurtida, zanahoria y aderezo de la casa.</div>
+        </div>
+        <div class="item-price">$16.99</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Ensalada Frutal</div>
+          <div class="item-desc">Pollo, lechuga romana, arándanos secos, almendras, manzana fresca, queso y aderezo de frambuesa.</div>
+        </div>
+        <div class="item-price">$16.99</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Ensalada de Pepino</div>
+          <div class="item-desc">Lechuga romana, pepinos, cebolla encurtida, tomate, queso fresco y aderezo ranch.</div>
+        </div>
+        <div class="item-price">$9.99</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BEBIDAS -->
+  <section class="section" data-cat="bebidas">
+    <h2 class="section-title">🥤 Bebidas</h2>
+    <div class="items-grid">
+
+      <div class="item-card with-photo">
+        <div class="item-meta">
+          <div>
+            <span class="badge-popular">⭐ Firma</span>
+            <div class="item-name">Pepinada (Agua Fresca)</div>
+            <div class="item-desc">Nuestra agua de pepino refrescante — la más pedida.</div>
+          </div>
+          <div class="item-price">$7.99</div>
+        </div>
+        <img class="item-img" src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=200&q=80" alt="Pepinada" />
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Margarita</div>
+          <div class="item-desc">Mayores de 21. Receta de la casa.</div>
+        </div>
+        <div class="item-price">$5.25</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Cerveza</div>
+          <div class="item-desc">Mayores de 21.</div>
+        </div>
+        <div class="item-price">$4.25</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Michelada San Marcos</div>
+          <div class="item-desc">Tu cerveza favorita con nuestro mix de michelada. Mayores de 21.</div>
+        </div>
+        <div class="item-price">$11.50</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NIÑOS -->
+  <section class="section" data-cat="ninos">
+    <h2 class="section-title">👶 Menú Niños</h2>
+    <div class="items-grid">
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Hamburguesa Infantil</div>
+          <div class="item-desc">Tamaño generoso con papas fritas. ¡Los niños la aman!</div>
+        </div>
+        <div class="item-price">$10.99</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXTRAS -->
+  <section class="section" data-cat="extras">
+    <h2 class="section-title">🍚 Extras & Guarniciones</h2>
+    <div class="items-grid">
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Arroz y Frijoles</div>
+          <div class="item-desc">La combinación perfecta de guarnición.</div>
+        </div>
+        <div class="item-price">$7.50</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Chips y Salsa</div>
+          <div class="item-desc">Salsa verde picante de la casa — la que todo el mundo pide extra.</div>
+        </div>
+        <div class="item-price">$3.99</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Guacamole</div>
+          <div class="item-desc">Con trozos de tomate y cebolla, hecho al momento.</div>
+        </div>
+        <div class="item-price">$5.99</div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="item-name">Pozole</div>
+          <div class="item-desc">Caldo de pollo con hominy, chile y guarniciones. Sabor de casa.</div>
+        </div>
+        <div class="item-price">$12.99</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>El San Marcos Mexican Restaurant</strong><br />
+  409 N Willis St, Visalia CA 93291 · (559) 409-2902<br /><br />
+  <span style="opacity:0.5;">Menú digital por <strong style="opacity:1;">Guidepost Media</strong> · guidepostmedia.netlify.app</span>
+</footer>
+
+<script>
+  // Filtrado de categorías
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const sections   = document.querySelectorAll('.section[data-cat]');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cat = btn.dataset.cat;
+
+      sections.forEach(sec => {
+        if (cat === 'all' || sec.dataset.cat === cat) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      // Scroll suave al primer elemento visible
+      const firstVisible = document.querySelector('.section:not(.hidden)');
+      if (firstVisible && cat !== 'all') {
+        firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
